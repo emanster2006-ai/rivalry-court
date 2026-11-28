@@ -4,6 +4,7 @@ import type { Session } from '@supabase/auth-js'
 import { api, auth } from './client'
 import type { Duel, Group, MemberHistory, Person } from './client'
 import { CreateDuelForm, DuelCard } from './DuelCard'
+import { Landing } from './Landing'
 import './style.css'
 
 export default function App() {
@@ -62,14 +63,7 @@ export default function App() {
     else setSent(true)
   }
 
-  if (!session) return <main className="shell auth-page"><div className="brand">RIVALRY <span>COURT</span></div>
-    <section className="panel"><p className="eyebrow">FPL WITH RECEIPTS</p><h1>Settle the argument after the gameweek.</h1>
-      <p>Lock a prediction against a friend before the deadline. Revisit it when the scores are final.</p>
-      <form onSubmit={signIn}><label>Email address<input type="email" value={email} onChange={event => setEmail(event.target.value)} required placeholder="you@example.com" /></label>
-        <button type="submit">Send sign-in link</button></form>
-      {sent && <p className="success">Check your email for the sign-in link (look in spam too).
-        {import.meta.env.DEV && <> In local development, open Mailpit at <a href="http://localhost:8025" target="_blank">localhost:8025</a>.</>}</p>}
-      {error && <p className="error" role="alert">{error}</p>}</section></main>
+  if (!session) return <Landing email={email} setEmail={setEmail} onSubmit={signIn} sent={sent} error={error} />
 
   return <main className="shell">
     <header><div className="brand">RIVALRY <span>COURT</span></div><div className="account"><span>{me?.display_name}</span><button className="text-button" onClick={() => auth.signOut()}>Sign out</button></div></header>
