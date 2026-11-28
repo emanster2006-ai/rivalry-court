@@ -22,6 +22,16 @@ test('email sign-in uses a magic link', async () => {
   await waitFor(() => expect(auth.signInWithOtp).toHaveBeenCalledWith({ email: 'friend@example.com', options: { emailRedirectTo: window.location.origin } }))
 })
 
+test('signed-out visitors see how a duel works and how it is scored', async () => {
+  vi.mocked(auth.getSession).mockResolvedValue({ data: { session: null }, error: null })
+  render(<App />)
+  expect(await screen.findByText('One duel, three moments.')).toBeTruthy()
+  expect(screen.getByText('Lock your number')).toBeTruthy()
+  // (0.8 - 0)^2 = 0.64: the worked example matches the API's Brier formula.
+  expect(screen.getByText('0.64')).toBeTruthy()
+  expect(screen.getByText(/Names and numbers are made up/)).toBeTruthy()
+})
+
 test('a participant can see and revise only their own pre-deadline probability', async () => {
   vi.mocked(auth.getSession).mockResolvedValue({ data: { session: { access_token: 'test' } }, error: null } as never)
   const duel = { id: 'duel', group_id: 'group', gameweek: 'GW8', claim_type: 'gameweek_points',
